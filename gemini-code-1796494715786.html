@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Biomecânico | ANG Esporte</title>
+    <style>
+        :root {
+            --bg-color: #0B1426;
+            --card-bg: #111C30;
+            --accent-cyan: #00F0FF;
+            --accent-red: #FF5252;
+            --accent-green: #4ADE80;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #1E293B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--accent-cyan);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+            background: #09101F;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-info input {
+            padding: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .user-info input:focus {
+            outline: 1px solid var(--accent-cyan);
+        }
+
+        .question-block {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .option-label {
+            display: block;
+            background: #09101F;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-main);
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            accent-color: var(--accent-cyan);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-cyan);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .badge-mentoria {
+            background-color: rgba(255, 82, 82, 0.2);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .badge-consultoria {
+            background-color: rgba(74, 222, 128, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .result-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .result-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+            background: #09101F;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .cta-mentoria {
+            background-color: var(--accent-red);
+            color: #FFFFFF;
+        }
+
+        .cta-consultoria {
+            background-color: var(--accent-green);
+            color: #0B1426;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Diagnóstico Biomecânico</h1>
+        <p>ANG Esporte | Prof. Marco Angelo (MSc.)</p>
+    </div>
+
+    <form id="quiz-form">
+        <div class="user-info">
+            <input type="text" id="nome" placeholder="Seu Nome Completo" required>
+            <input type="tel" id="whatsapp" placeholder="Seu WhatsApp com DDD" required>
+        </div>
+
+        <!-- 1. Entrada e Alongamento -->
+        <div class="question-block">
+            <div class="question-title">1. Entrada e Alongamento da Mão na Água</div>
+            <label class="option-label">
+                <input type="radio" name="q1" value="1" required> Entro cruzando a linha média da cabeça ou "escapando" a mão para fora.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q1" value="2"> Entro na largura dos ombros, mas bato a mão na água ou estendo o cotovelo antes.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q1" value="3"> Entro na linha do ombro, com a ponta dos dedos primeiro, deslizando à frente sem cruzar.
+            </label>
+        </div>
+
+        <!-- 2. Agarre -->
+        <div class="question-block">
+            <div class="question-title">2. Agarre (Catch / Early Vertical Forearm)</div>
+            <label class="option-label">
+                <input type="radio" name="q2" value="1" required> Caio o cotovelo e puxo a água com o braço estendido para o fundo.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q2" value="2"> Flexiono o cotovelo, mas perco a sustentação ao aumentar a cadência.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q2" value="3"> Ancoro a mão e o antebraço na vertical (EVF) rapidamente sem escorregar.
+            </label>
+        </div>
+
+        <!-- 3. Tração -->
+        <div class="question-block">
+            <div class="question-title">3. Tração (Pull)</div>
+            <label class="option-label">
+                <input type="radio" name="q3" value="1" required> Braço passa muito aberto (nado largo) ou cruza por baixo do peito.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q3" value="2"> Acelero a puxada, mas sinto o ombro queimar e faço força sem avanço proporcional.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q3" value="3"> Tração alinhada próxima ao tronco, acelerando a água de frente para trás.
+            </label>
+        </div>
+
+        <!-- 4. Empurrão -->
+        <div class="question-block">
+            <div class="question-title">4. Empurrão (Push / Finalização)</div>
+            <label class="option-label">
+                <input type="radio" name="q4" value="1" required> Reta da braçada encurtada; tiro a mão na altura do quadril sem finalizar.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q4" value="2"> Faço extensão total travando o tríceps, o que faz o corpo oscilar verticalmente.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q4" value="3"> Finalizo com aceleração até a coxa e saio com o cotovelo flexionado e relaxado.
+            </label>
+        </div>
+
+        <!-- 5. Rotação do Tronco -->
+        <div class="question-block">
+            <div class="question-title">5. Rotação do Tronco (Body Roll)</div>
+            <label class="option-label">
+                <input type="radio" name="q5" value="1" required> Nado "plano" na água, sem rotação de ombros e quadril.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q5" value="2"> Rodo apenas os ombros, mantendo o quadril travado e desconectado.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q5" value="3"> Rotação simétrica em bloco (ombro e quadril conectados) entre 30° e 45°.
+            </label>
+        </div>
+
+        <!-- 6. Coordenação Braçada com Tronco -->
+        <div class="question-block">
+            <div class="question-title">6. Coordenação Braçada com Tronco</div>
+            <label class="option-label">
+                <input type="radio" name="q6" value="1" required> Braçada isolada do corpo, dependente apenas da força dos braços.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q6" value="2"> Conecto o movimento em ritmo lento, mas perco a sincronia ao acelerar.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q6" value="3"> O início do agarre é impulsionado pela rotação do quadril e força do core.
+            </label>
+        </div>
+
+        <!-- 7. Posição da Cabeça -->
+        <div class="question-block">
+            <div class="question-title">7. Posição da Cabeça</div>
+            <label class="option-label">
+                <input type="radio" name="q7" value="1" required> Olho para a frente, afundando o quadril e gerando alto arrasto.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q7" value="2"> Olho para o fundo, mas ergo a cabeça inteira na hora de respirar.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q7" value="3"> Alinhamento neutro (olhar no fundo), mantendo a crista da onda na nuca.
+            </label>
+        </div>
+
+        <!-- 8. Respiração -->
+        <div class="question-block">
+            <div class="question-title">8. Respiração</div>
+            <label class="option-label">
+                <input type="radio" name="q8" value="1" required> Respiro projetando a cabeça fora da água e descompensando o tronco.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q8" value="2"> Respiro de lado, mas prendo o ar no pulmão sem soltar continuamente sob a água.
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q8" value="3"> Respiração bifocal (uma lente na água), soltando o ar continuamente sob a água.
+            </label>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="processarDiagnostico()">Gerar Meu Diagnóstico</button>
+    </form>
+
+    <!-- ÁREA DO RESULTADO (GERADA VIA JS) -->
+    <div id="result" class="result-box">
+        <div id="result-badge" class="badge"></div>
+        <h2 id="result-title" class="result-title"></h2>
+        <div id="result-desc" class="result-desc"></div>
+        <a id="result-cta" href="#" class="btn-cta" target="_blank"></a>
+    </div>
+</div>
+
+<script>
+    function processarDiagnostico() {
+        const nome = document.getElementById('nome').value.trim();
+        const whatsapp = document.getElementById('whatsapp').value.trim();
+
+        if (!nome || !whatsapp) {
+            alert('Por favor, preencha seu Nome e WhatsApp antes de continuar.');
+            return;
+        }
+
+        let pontuacao = 0;
+        let todasRespondidas = true;
+
+        for (let i = 1; i <= 8; i++) {
+            const radio = document.querySelector(`input[name="q${i}"]:checked`);
+            if (radio) {
+                pontuacao += parseInt(radio.value);
+            } else {
+                todasRespondidas = false;
+                break;
+            }
+        }
+
+        if (!todasRespondidas) {
+            alert('Por favor, responda a todas as 8 perguntas da avaliação.');
+            return;
+        }
+
+        document.getElementById('quiz-form').style.display = 'none';
+        const resultDiv = document.getElementById('result');
+        const badge = document.getElementById('result-badge');
+        const title = document.getElementById('result-title');
+        const desc = document.getElementById('result-desc');
+        const cta = document.getElementById('result-cta');
+
+        resultDiv.style.display = 'block';
+
+        // LÓGICA DE DECISÃO: 8 a 15 (Mentoria) | 16 a 24 (Consultoria)
+        if (pontuacao <= 15) {
+            badge.className = 'badge badge-mentoria';
+            badge.innerText = 'Pontuação: ' + pontuacao + '/24 • Nível Moderado a Ruim';
+            title.innerText = 'Recomendação: Mentoria Individualizada';
+            title.style.color = '#FF5252';
+            
+            desc.innerHTML = `
+                <p><b>Diagnóstico: Alto Arrasto Hidrodinâmico e Quebra do Padrão Motor.</b></p><br>
+                <p>Olá, <b>${nome}</b>. Suas respostas indicam que o seu maior obstáculo na água não é o condicionamento físico, mas sim a <b>perda contínua de força por vícios biomecânicos</b>.</p><br>
+                <p>Falhas de alinhamento, queda de cotovelo ou falta de rotação integrada do tronco atuam como um "paraquedas invisível", drenando sua energia para a bike e para a corrida. Nesse nível, apenas acumular metragem vai reforçar a memória motora errada.</p>
+            `;
+
+            const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação biomecânica no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado indicou Mentoria Individualizada. Gostaria de agendar meu alinhamento!`);
+            cta.className = 'btn-cta cta-mentoria';
+            cta.innerText = '📲 Agendar Diagnóstico via WhatsApp';
+            cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
+
+        } else {
+            badge.className = 'badge badge-consultoria';
+            badge.innerText = 'Pontuação: ' + pontuacao + '/24 • Nível Eficiente';
+            title.innerText = 'Recomendação: Consultoria de Treinamento';
+            title.style.color = '#4ADE80';
+            
+            desc.innerHTML = `
+                <p><b>Diagnóstico: Boa Eficiência Mecânica / Necessidade de Ajuste de Carga (CSS).</b></p><br>
+                <p>Parabéns, <b>${nome}</b>. Suas respostas mostram que você possui boa percepção aquática e alinhamento sustentável.</p><br>
+                <p>O seu gargalo atual para baixar o pace é a <b>distribuição das zonas fisiológicas de treino (Velocidade Crítica - CSS)</b>. Você precisa de uma planilha parametrizada para sair da "zona cinzenta" e gerar adaptação real de resistência de limiar.</p>
+            `;
+
+            const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado deu Consultoria / Planilha de Treino (CSS). Gostaria de saber como assinar!`);
+            cta.className = 'btn-cta cta-consultoria';
+            cta.innerText = '📊 Solicitar Prescrição de Planilha';
+            cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
+        }
+    }
+</script>
+
+</body>
+</html>
