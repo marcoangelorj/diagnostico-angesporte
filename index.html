@@ -347,6 +347,10 @@
 </div>
 
 <script>
+    // CONFIGURAÇÃO DAS SUAS URLS DE DESTINO
+    const WEBHOOK_URL = ""; // Insira o URL do seu Apps Script (Google Sheets) se for utilizar registro automático
+    const LINK_GOOGLE_AGENDA = "https://calendar.app.google/rHBiyfBfkdJT3X5RA";
+
     function processarDiagnostico() {
         const nome = document.getElementById('nome').value.trim();
         const whatsapp = document.getElementById('whatsapp').value.trim();
@@ -374,6 +378,23 @@
             return;
         }
 
+        const recomendacao = (pontuacao <= 15) ? 'Mentoria Individualizada' : 'Consultoria de Treinamento';
+
+        // ENVIO AUTOMÁTICO PARA A PLANILHA (SE O WEBHOOK ESTIVER CONFIGURADO)
+        if (WEBHOOK_URL && WEBHOOK_URL.trim() !== "") {
+            fetch(WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nome: nome,
+                    whatsapp: whatsapp,
+                    pontuacao: pontuacao,
+                    recomendacao: recomendacao
+                })
+            }).catch(err => console.error('Erro ao registrar lead:', err));
+        }
+
         document.getElementById('quiz-form').style.display = 'none';
         const resultDiv = document.getElementById('result');
         const badge = document.getElementById('result-badge');
@@ -383,7 +404,7 @@
 
         resultDiv.style.display = 'block';
 
-        // LÓGICA DE DECISÃO: 8 a 15 (Mentoria) | 16 a 24 (Consultoria)
+        // EXIBIÇÃO DO LAUDO BASEADO NA PONTUAÇÃO
         if (pontuacao <= 15) {
             badge.className = 'badge badge-mentoria';
             badge.innerText = 'Pontuação: ' + pontuacao + '/24 • Nível Moderado a Ruim';
@@ -396,12 +417,9 @@
                 <p>Falhas de alinhamento, queda de cotovelo ou falta de rotação integrada do tronco atuam como um "paraquedas invisível", drenando sua energia para a bike e para a corrida. Nesse nível, apenas acumular metragem vai reforçar a memória motora errada.</p>
             `;
 
-            // Mensagem do WhatsApp com Nome, Pontuação e Serviço
-            const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação biomecânica no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado indicou Mentoria Individualizada. Gostaria de agendar meu alinhamento!`);
-            
             cta.className = 'btn-cta cta-mentoria';
-            cta.innerText = '📲 Agendar Diagnóstico via WhatsApp';
-            cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
+            cta.innerText = '📅 Agendar Minha Entrevista no Google Meet';
+            cta.href = LINK_GOOGLE_AGENDA;
 
         } else {
             badge.className = 'badge badge-consultoria';
@@ -415,12 +433,9 @@
                 <p>O seu gargalo atual para baixar o pace é a <b>distribuição das zonas fisiológicas de treino (Velocidade Crítica - CSS)</b>. Você precisa de uma planilha parametrizada para sair da "zona cinzenta" e gerar adaptação real de resistência de limiar.</p>
             `;
 
-            // Mensagem do WhatsApp com Nome, Pontuação e Serviço
-            const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado deu Consultoria / Planilha de Treino (CSS). Gostaria de saber como assinar!`);
-            
             cta.className = 'btn-cta cta-consultoria';
-            cta.innerText = '📊 Solicitar Prescrição de Planilha';
-            cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
+            cta.innerText = '📊 Solicitar Prescrição de Planilha (CSS)';
+            cta.href = `https://wa.me/5521979185651?text=${encodeURIComponent('Olá Prof. Marco! Fiz o diagnóstico (' + pontuacao + '/24 pts - Consultoria) e quero assinar a planilha por CSS.')}`;
         }
     }
 </script>
