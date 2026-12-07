@@ -392,11 +392,13 @@
             
             desc.innerHTML = `
                 <p><b>Diagnóstico: Alto Arrasto Hidrodinâmico e Quebra do Padrão Motor.</b></p><br>
-                <p>Olá, <b>${nome}</b>. Suas respostas indicam que o seu maior obstáculo na água não é o condicionamento físico, mas sim a <b>perda contínua de força por vícios biomecânicos</b>.</p><br>
+                <p>Olá, <b>${nome}</b>. Suas respostas indicam que o seu maior obstáculo na água não é o condicionamento físico, mas sim a <b>perda contínua de força por vícios biomecânicos</b> (Pontuação: ${pontuacao}/24).</p><br>
                 <p>Falhas de alinhamento, queda de cotovelo ou falta de rotação integrada do tronco atuam como um "paraquedas invisível", drenando sua energia para a bike e para a corrida. Nesse nível, apenas acumular metragem vai reforçar a memória motora errada.</p>
             `;
 
+            // Mensagem do WhatsApp com Nome, Pontuação e Serviço
             const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação biomecânica no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado indicou Mentoria Individualizada. Gostaria de agendar meu alinhamento!`);
+            
             cta.className = 'btn-cta cta-mentoria';
             cta.innerText = '📲 Agendar Diagnóstico via WhatsApp';
             cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
@@ -409,11 +411,13 @@
             
             desc.innerHTML = `
                 <p><b>Diagnóstico: Boa Eficiência Mecânica / Necessidade de Ajuste de Carga (CSS).</b></p><br>
-                <p>Parabéns, <b>${nome}</b>. Suas respostas mostram que você possui boa percepção aquática e alinhamento sustentável.</p><br>
+                <p>Parabéns, <b>${nome}</b>. Suas respostas mostram que você possui boa percepção aquática e alinhamento sustentável (Pontuação: ${pontuacao}/24).</p><br>
                 <p>O seu gargalo atual para baixar o pace é a <b>distribuição das zonas fisiológicas de treino (Velocidade Crítica - CSS)</b>. Você precisa de uma planilha parametrizada para sair da "zona cinzenta" e gerar adaptação real de resistência de limiar.</p>
             `;
 
+            // Mensagem do WhatsApp com Nome, Pontuação e Serviço
             const mensagemWA = encodeURIComponent(`Olá Prof. Marco! Fiz a avaliação no site. Meu nome é ${nome}, fiz ${pontuacao}/24 pontos e meu resultado deu Consultoria / Planilha de Treino (CSS). Gostaria de saber como assinar!`);
+            
             cta.className = 'btn-cta cta-consultoria';
             cta.innerText = '📊 Solicitar Prescrição de Planilha';
             cta.href = `https://wa.me/5521979185651?text=${mensagemWA}`;
